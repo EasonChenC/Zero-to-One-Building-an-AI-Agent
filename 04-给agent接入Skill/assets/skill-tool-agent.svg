@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img"><title>Skill 如何指导工具使用</title><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3 Z" fill="#111"/></marker></defs><rect width="1200" height="700" fill="white"/>
+<text x="36" y="61" font-size="39" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Skill 如何指导工具使用</text>
+<text x="38" y="100" font-size="20" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">同一个用户目标：Skill 提供工作方法，模型选择工具，Harness 执行动作。</text>
+<text x="38" y="158" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">用户任务</text>
+<text x="353" y="158" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Skill：工作方法</text>
+<text x="795" y="158" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Tools → 结果</text>
+<path d="M36 176 H1164" fill="none" stroke="#111" stroke-width="1.7"/>
+<path d="M325 135 V585" fill="none" stroke="#111" stroke-width="1.7"/>
+<path d="M765 135 V585" fill="none" stroke="#111" stroke-width="1.7"/>
+<text x="38" y="215" font-size="23" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">检查项目中的</text>
+<text x="38" y="246" font-size="23" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Python 代码</text>
+<text x="353" y="215" font-size="23" fill="#111" font-family="Consolas, monospace">code-review</text>
+<text x="353" y="249" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">确定范围 → 阅读源码</text>
+<text x="353" y="280" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">核实问题 → 按优先级报告</text>
+<rect x="790" y="191" width="366" height="68" rx="7" fill="#e4f8e5" stroke="#20c536" stroke-width="1.7"/>
+<text x="804" y="215" font-size="18" fill="#111" font-family="Consolas, monospace">search_files(&quot;*.py&quot;)</text>
+<text x="804" y="242" font-size="18" fill="#111" font-family="Consolas, monospace">read_file(&quot;src/app.py&quot;)</text>
+<text x="795" y="289" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">→ 输出有代码依据的审查结果</text>
+<text x="38" y="350" font-size="23" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">将新章节加入</text>
+<text x="38" y="381" font-size="23" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">README 索引</text>
+<text x="353" y="350" font-size="23" fill="#111" font-family="Consolas, monospace">tutorial-index</text>
+<text x="353" y="384" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">确认入口 → 沿用索引格式</text>
+<text x="353" y="415" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">保存修改 → 验证相对链接</text>
+<rect x="790" y="326" width="366" height="68" rx="7" fill="#e4f8e5" stroke="#20c536" stroke-width="1.7"/>
+<text x="804" y="350" font-size="18" fill="#111" font-family="Consolas, monospace">read_file(&quot;README.md&quot;)</text>
+<text x="804" y="377" font-size="18" fill="#111" font-family="Consolas, monospace">write_file(...)</text>
+<text x="795" y="424" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">→ 索引已更新，目标文件存在</text>
+<text x="38" y="485" font-size="23" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">根据资料整理</text>
+<text x="38" y="516" font-size="23" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">项目使用说明</text>
+<text x="353" y="485" font-size="23" fill="#111" font-family="Consolas, monospace">document-writing</text>
+<text x="353" y="519" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">阅读资料 → 组织结构</text>
+<text x="353" y="550" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">核对事实 → 输出文档</text>
+<rect x="790" y="461" width="366" height="68" rx="7" fill="#e4f8e5" stroke="#20c536" stroke-width="1.7"/>
+<text x="804" y="485" font-size="18" fill="#111" font-family="Consolas, monospace">search_files(&quot;*.md&quot;)</text>
+<text x="804" y="512" font-size="18" fill="#111" font-family="Consolas, monospace">read_file(...)</text>
+<text x="795" y="559" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">→ 生成结构清晰的使用说明</text>
+<path d="M36 636 H1164" fill="none" stroke="#111" stroke-width="1.7"/>
+<text x="38" y="672" font-size="15" fill="#666" font-family="Consolas, monospace">AGENT SKILLS  /  01</text>
+<text x="330" y="672" font-size="18" fill="#444" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Skill 描述步骤；只有注册的工具才能执行实际操作。</text>
+</svg>

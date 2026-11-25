@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img"><title>Skill 指导下的 Agent Loop</title><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3 Z" fill="#111"/></marker></defs><rect width="1200" height="700" fill="white"/>
+<text x="36" y="61" font-size="39" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Skill 指导下的 Agent Loop</text>
+<text x="38" y="100" font-size="20" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">示例：加载 code-review 后，继续沿用第三章的工具调用循环。</text>
+<rect x="38" y="155" width="407" height="166" rx="0" fill="white" stroke="#111" stroke-width="1.7"/>
+<text x="55" y="189" font-size="23" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">已加载的 Skill</text>
+<text x="55" y="225" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">1. 搜索并读取相关源码</text>
+<text x="55" y="257" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">2. 根据实际内容核实问题</text>
+<text x="55" y="289" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">3. 按优先级输出报告</text>
+<rect x="514" y="155" width="648" height="166" rx="0" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="1.7"/>
+<text x="534" y="189" font-size="20" fill="#555" font-family="Consolas, monospace"># Harness 中的消息循环（示意）</text>
+<text x="534" y="224" font-size="21" fill="#111" font-family="Consolas, monospace">response = model.generate(messages)</text>
+<text x="534" y="257" font-size="21" fill="#111" font-family="Consolas, monospace">result = executor.execute(tool_call)</text>
+<text x="534" y="290" font-size="21" fill="#111" font-family="Consolas, monospace">messages.append(result.message)</text>
+<rect x="38" y="392" width="173" height="82" rx="12" fill="#f8dadd" stroke="#f13a51" stroke-width="1.7"/>
+<text x="54" y="426" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">检查 Python</text>
+<text x="54" y="456" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">代码质量</text>
+<rect x="267" y="406" width="83" height="55" rx="9" fill="#d6d8dc" stroke="#111" stroke-width="1.7"/>
+<text x="284" y="441" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">LLM</text>
+<rect x="416" y="380" width="300" height="110" rx="12" fill="white" stroke="#111" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="436" y="410" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Harness：校验并执行</text>
+<rect x="434" y="425" width="264" height="46" rx="7" fill="#e4f8e5" stroke="#20c536" stroke-width="1.7"/>
+<text x="449" y="454" font-size="18" fill="#111" font-family="Consolas, monospace">search_files / read_file</text>
+<rect x="784" y="395" width="196" height="76" rx="0" fill="white" stroke="#111" stroke-width="1.7"/>
+<text x="799" y="425" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">ToolMessage</text>
+<text x="799" y="453" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">文件列表 / 源码</text>
+<rect x="1043" y="402" width="119" height="62" rx="0" fill="white" stroke="#111" stroke-width="1.7"/>
+<text x="1056" y="429" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">最终回答</text>
+<text x="1056" y="453" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">审查报告</text>
+<path d="M211 433 H262" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M350 433 H411" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="355" y="417" font-size="16" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">请求</text>
+<path d="M716 433 H779" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M883 471 V543 H309 V466" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="464" y="573" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">结果写入历史，回到模型继续判断</text>
+<path d="M309 406 V353 H1102 V397" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="738" y="344" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">信息足够时输出回答</text>
+<path d="M245 321 V433 H262" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M36 636 H1164" fill="none" stroke="#111" stroke-width="1.7"/>
+<text x="38" y="672" font-size="15" fill="#666" font-family="Consolas, monospace">AGENT SKILLS  /  03</text>
+<text x="330" y="672" font-size="18" fill="#444" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Skill 提供指导；工具权限、调用上限和写入确认仍由 Harness 控制。</text>
+</svg>

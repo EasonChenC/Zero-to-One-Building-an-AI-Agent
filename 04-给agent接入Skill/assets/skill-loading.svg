@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img"><title>按需加载 Skill：从摘要到正文</title><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3 Z" fill="#111"/></marker></defs><rect width="1200" height="700" fill="white"/>
+<text x="36" y="61" font-size="39" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">按需加载 Skill：从摘要到正文</text>
+<text x="38" y="100" font-size="20" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">以代码审查为例：模型先看到技能目录，再请求加载所需的工作方法。</text>
+<text x="38" y="148" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">系统上下文：技能目录</text>
+<rect x="38" y="165" width="465" height="168" rx="0" fill="white" stroke="#111" stroke-width="1.7"/>
+<text x="55" y="197" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">可用 Skill：</text>
+<text x="55" y="231" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">code-review：检查代码中的问题。</text>
+<text x="55" y="265" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">tutorial-index：维护教程索引。</text>
+<text x="55" y="299" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">匹配任务时，先调用 load_skill。</text>
+<rect x="610" y="165" width="552" height="168" rx="0" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="1.7"/>
+<text x="628" y="198" font-size="20" fill="#555" font-family="Consolas, monospace"># skills/code-review/SKILL.md</text>
+<text x="628" y="230" font-size="21" fill="#1239c9" font-family="Consolas, monospace">name: code-review</text>
+<text x="628" y="264" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">工作步骤：搜索源码 → 阅读相关文件</text>
+<text x="628" y="296" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">检查依据 → 按优先级输出审查报告</text>
+<text x="38" y="385" font-size="18" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">用户输入</text>
+<text x="393" y="385" font-size="18" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">模型提出请求</text>
+<text x="770" y="385" font-size="18" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">工具结果进入上下文</text>
+<rect x="38" y="407" width="205" height="84" rx="12" fill="#f8dadd" stroke="#f13a51" stroke-width="1.7"/>
+<text x="53" y="441" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">帮我检查</text>
+<text x="53" y="471" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">这个项目的代码</text>
+<rect x="285" y="421" width="75" height="56" rx="9" fill="#d6d8dc" stroke="#111" stroke-width="1.7"/>
+<text x="301" y="457" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">LLM</text>
+<rect x="403" y="417" width="303" height="64" rx="8" fill="#e4f8e5" stroke="#20c536" stroke-width="1.7"/>
+<text x="419" y="456" font-size="19" fill="#111" font-family="Consolas, monospace">load_skill(&quot;code-review&quot;)</text>
+<rect x="763" y="407" width="241" height="84" rx="0" fill="white" stroke="#111" stroke-width="1.7"/>
+<text x="779" y="439" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">ToolMessage</text>
+<text x="779" y="470" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">包含 Skill 正文</text>
+<rect x="1063" y="421" width="98" height="56" rx="9" fill="#d6d8dc" stroke="#111" stroke-width="1.7"/>
+<text x="1089" y="457" font-size="22" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">LLM</text>
+<path d="M243 449 H280" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M360 449 H398" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M706 449 H758" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1004 449 H1058" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M320 333 V417" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M885 333 V402" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<rect x="403" y="520" width="303" height="49" rx="0" fill="#e5e6e9" stroke="#e5e6e9" stroke-width="1.7"/>
+<text x="417" y="552" font-size="19" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">由 Harness 查表并读取文件</text>
+<text x="764" y="551" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">下一轮按 Skill 指导调用工具</text>
+<path d="M36 636 H1164" fill="none" stroke="#111" stroke-width="1.7"/>
+<text x="38" y="672" font-size="15" fill="#666" font-family="Consolas, monospace">AGENT SKILLS  /  02</text>
+<text x="330" y="672" font-size="18" fill="#444" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">起始上下文只放摘要；正文在 load_skill 成功后进入消息历史。</text>
+</svg>

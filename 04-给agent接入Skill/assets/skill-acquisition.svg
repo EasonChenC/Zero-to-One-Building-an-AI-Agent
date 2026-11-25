@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img"><title>技能积累：把成功经验保存为 Skill</title><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3 Z" fill="#111"/></marker></defs><rect width="1200" height="700" fill="white"/>
+<text x="36" y="61" font-size="39" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">技能积累：把成功经验保存为 Skill</text>
+<text x="38" y="100" font-size="20" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">只在任务成功并验证结果后提炼；尤其适合经过多次尝试才找到的方法。</text>
+<rect x="38" y="151" width="508" height="175" rx="0" fill="white" stroke="#111" stroke-width="1.7"/>
+<text x="55" y="187" font-size="24" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">本次任务：更新教程索引</text>
+<text x="55" y="224" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">尝试：按目录名猜入口 → 文件不存在</text>
+<text x="55" y="258" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">调整：枚举真实文件 → 找到章节入口</text>
+<text x="55" y="292" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">验证：读回 README，检查新增链接</text>
+<rect x="607" y="151" width="555" height="175" rx="0" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="1.7"/>
+<text x="627" y="185" font-size="20" fill="#555" font-family="Consolas, monospace"># 提炼出的 SKILL.md（节选）</text>
+<text x="627" y="221" font-size="22" fill="#1239c9" font-family="Consolas, monospace">name: tutorial-index</text>
+<text x="627" y="256" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">先确认真实入口，再沿用现有索引格式。</text>
+<text x="627" y="290" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">保存后读回内容，并检查链接目标。</text>
+<rect x="38" y="393" width="180" height="78" rx="9" fill="#d6d8dc" stroke="#111" stroke-width="1.7"/>
+<text x="55" y="425" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">任务已结束</text>
+<text x="55" y="454" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">验证是否成功</text>
+<rect x="276" y="393" width="188" height="78" rx="0" fill="white" stroke="#111" stroke-width="1.7"/>
+<text x="290" y="425" font-size="19" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">提炼 / 比较技能</text>
+<text x="290" y="454" font-size="19" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">决定是否值得保存</text>
+<rect x="523" y="393" width="236" height="78" rx="8" fill="#e4f8e5" stroke="#20c536" stroke-width="1.7"/>
+<text x="537" y="425" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">校验草稿与写入策略</text>
+<text x="537" y="454" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">create / update_skill</text>
+<rect x="818" y="393" width="145" height="78" rx="0" fill="white" stroke="#111" stroke-width="1.7"/>
+<text x="834" y="425" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">刷新注册表</text>
+<text x="834" y="454" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">与技能摘要</text>
+<rect x="1022" y="393" width="140" height="78" rx="9" fill="#d6d8dc" stroke="#111" stroke-width="1.7"/>
+<text x="1037" y="425" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">后续任务</text>
+<text x="1037" y="454" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">按需加载</text>
+<path d="M218 432 H271" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M464 432 H518" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M759 432 H813" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M963 432 H1017" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="230" y="414" font-size="15" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">通过</text>
+<text x="477" y="414" font-size="15" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">值得</text>
+<path d="M128 471 V534" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M370 471 V534" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="52" y="561" font-size="18" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">未验证成功：跳过</text>
+<text x="292" y="561" font-size="18" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">无需积累：跳过</text>
+<rect x="523" y="521" width="639" height="57" rx="0" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="1.7"/>
+<text x="540" y="557" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">保存失败或被拒绝：保留原任务结果，不再触发积累</text>
+<path d="M36 636 H1164" fill="none" stroke="#111" stroke-width="1.7"/>
+<text x="38" y="672" font-size="15" fill="#666" font-family="Consolas, monospace">AGENT SKILLS  /  04</text>
+<text x="330" y="672" font-size="18" fill="#444" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">保存可复用方法，去掉临时路径；积累经验不会修改模型参数。</text>
+</svg>
