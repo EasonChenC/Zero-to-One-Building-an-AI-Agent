@@ -237,7 +237,7 @@ class TaskState:
 
 ### 4.2 加载 Skill 指令到上下文
 
-`load_skill`、`create_skill` 和 `update_skill` 都是工具定义，因此统一放在 `harness/tools/tools.py`。技能目录只保存 `Skill` 模型、扫描器和注册表，不再新增一套独立的 Skill Tool 文件夹。`load_skill` 用于加载指定的 Skill 内容：
+`load_skill` 是工具定义，因此放在 `harness/tools/tools.py`。技能目录只保存 `Skill` 模型、扫描器和注册表，不再新增一套独立的 Skill Tool 文件夹。`load_skill` 用于加载指定的 Skill 内容：
 
 ```python
 result = ToolMessage(
@@ -310,7 +310,9 @@ for skill in loader.discover(workspace / "skills"):
 
 注册失败的 Skill 应记录错误并跳过，不能影响其他有效 Skill 的使用。为真正做到按需加载，发现阶段应只保留名称、描述和入口路径，完整正文在 `load_skill` 时读取；
 
-## 六、让 Agent 从成功任务中积累技能 Skill Acquisition
+## 六、技能积累作为可选扩展
+
+本章当前代码不包含技能积累功能。以下内容用于说明一种后续可选的设计，运行中的 Agent 不会自动总结任务、创建或更新 Skill。
 
 **技能积累，就是把任务中已经奏效的方法由agent自己来提炼成 Skill，保存下来，后续任务中就能直接使用该方法，这样agent就能实现一种自进化。** 
 
@@ -333,7 +335,7 @@ for skill in loader.discover(workspace / "skills"):
 3. 哪些步骤有实际执行结果支持？
 4. 已有 Skill 是否已经覆盖了这个方法？
 
-多次尝试只是一个信号，不是自动创建条件。反复使用错误参数并没有产生新方法，就不需要生成技能。当前实现把这些判断收敛为 `decide_acquisition` 的确定性门控：任务必须正常完成，必须有至少一条可核实证据，方法必须跨任务可复用，不能被已有 Skill 覆盖，内容还必须通过安全和格式检查。
+多次尝试只是一个信号，不是自动创建条件。反复使用错误参数并没有产生新方法，就不需要生成技能。若后续实现技能积累，可以把这些判断收敛为确定性门控：任务必须正常完成，必须有至少一条可核实证据，方法必须跨任务可复用，不能被已有 Skill 覆盖，内容还必须通过安全和格式检查。
 
 判断结果可以是三种：已有技能足够时跳过；已有技能缺少经过验证的步骤时更新；没有合适技能时创建。这三种决策都发生在任务成功之后。
 
@@ -341,9 +343,9 @@ for skill in loader.discover(workspace / "skills"):
 
 *图：先验证任务结果，再判断复用价值。值得保留的方法经过校验和写入策略检查后保存，刷新技能目录，供后续任务按需加载。*
 
-### 6.3 新增创建和更新 Skill 工具
+### 6.3 后续增加创建和更新 Skill 工具
 
-在 `load_skill` 之外，`harness/tools/tools.py` 提供创建和更新技能两个工具，给 Agent 创建和更新 Skill 的能力。两个工具都属于写操作，必须加入 `ToolPolicy.require_confirmation`，并且只在积累门控通过后允许模型调用。
+如果后续需要自动积累技能，可以在 `load_skill` 之外增加创建和更新工具。两个工具都属于写操作，应加入 `ToolPolicy.require_confirmation`，并且只在积累门控通过后允许模型调用。当前工具注册表只提供 `load_skill`。
 
 ```python
 create_skill(name: str, description: str, instructions: str)
@@ -353,10 +355,10 @@ update_skill(name: str, description: str, instructions: str,
 
 ### 6.4 在原任务结束后接入提炼阶段
 
-技能积累可以作为 Harness 的一个收尾阶段。它发生在正常任务循环结束之后，不需要修改第三章的工具消息协议。
+技能积累可以作为 Harness 的一个收尾阶段。下面是未来扩展的架构示意，不属于当前实现。它发生在正常任务循环结束之后，不需要修改第三章的工具消息协议。
 
 ```python
-# 架构示意：这些辅助方法需要后续实现。
+# 未来扩展示意：这些辅助方法需要实现后才能运行。
 result = run_task(goal)
 
 # 原循环必须保留执行记录，不能仅返回最终回答和轮数。
@@ -387,9 +389,9 @@ return result
 
 ### 7.1 `tools.py` 应该放在哪里
 
-`load_skill` 读取 Skill，`create_skill` 和 `update_skill` 修改 Skill 文件，它们都符合工具协议。把它们放在 `harness/tools/tools.py` 有三个好处：模型绑定只需要消费一个工具集合，权限确认和输出截断沿用 `ToolExecutor`，工具调用仍然以 `AIMessage.tool_calls` 和 `ToolMessage` 配对。`harness/skills` 只保留领域模型、发现和注册逻辑，避免技能目录承担执行入口。
+当前 `load_skill` 通过工具协议读取 Skill，沿用 `ToolExecutor` 的权限检查和输出截断，工具调用仍以 `AIMessage.tool_calls` 和 `ToolMessage` 配对。若将来增加创建和更新工具，也可以放在 `harness/tools/tools.py`，并沿用该执行路径。`harness/skills` 保留领域模型、发现和注册逻辑。
 
-工具文件不应直接动态导入任意 Python 模块。实现只接受已注册的 `SkillRegistry`，Skill 名称限制为单层目录名，目标目录固定在工作区的 `skills/` 下，创建和更新通过现有写入确认策略保护。
+当前实现不提供创建或更新 Skill 的工具。Skill 文件放入工作区的 `skills/` 目录后，会在 Harness 启动时被发现。
 
 ### 7.2 是否使用抽象注册器
 
@@ -403,7 +405,7 @@ NamedRegistry[T]
 
 这比复制两个注册器更容易维护，也比让一个“万能注册器”了解工具和技能的全部生命周期更容易测试。后续如果注册对象需要版本、来源或启用状态，可以在 `NamedRegistry` 增加通用元数据；如果只对 Skill 生效，应留在 `SkillRegistry`。
 
-### 7.3 成功验证如何触发技能积累
+### 7.3 后续实现技能积累时如何验证成功
 
 技能积累建议分成五道门：
 
@@ -413,15 +415,15 @@ NamedRegistry[T]
 4. **新颖门**：与现有 Skill 做名称、摘要和正文检查。已有 Skill 已覆盖时跳过，只有经过验证的新步骤才进入更新候选。
 5. **持久化门**：正文必须包含适用场景、步骤、验证方式和限制，不能包含密钥、个人数据、未验证结论或工作区外路径。创建和更新仍需写入确认。
 
-`harness/skills/acquisition.py` 的 `decide_acquisition` 实现了前四道门和持久化前的安全门。它返回 `skip`、`create` 或 `update`，不直接写文件。真正的流程应保留 trace 和证据，调用一次反思模型生成候选，校验候选后再调用 `create_skill` 或 `update_skill`。这样“成功验证”是入口，而不是把所有成功任务自动变成记忆。
+当前代码不包含这些门控或反思流程。若后续实现，应保留 trace 和证据，生成候选后再校验并请求写入确认。这样“成功验证”只是入口，不会让所有成功任务自动变成记忆。
 
 ### 7.4 参考 Hermes 与其他 Agent 的共同取舍
 
-公开的 Hermes Agent 采用可发现的技能目录和按需加载思路，技能内容以 Markdown 工作流为主，工具仍由运行时注册和执行。它强调通过任务轨迹总结可复用经验，但经验写入需要经过明确的教导或持久化路径。这个模式支持本章的“摘要先发现、正文后加载、验证后积累”。
+公开的 Hermes Agent 采用可发现的技能目录和按需加载思路，技能内容以 Markdown 工作流为主，工具仍由运行时注册和执行。它强调通过任务轨迹总结可复用经验，但经验写入需要经过明确的教导或持久化路径。本章当前实现摘要发现和正文按需加载，技能积累属于可选的后续扩展。
 
 Claude Code 的 `SKILL.md` 约定把技能的触发描述和详细步骤分开，并采用渐进式披露。OpenAI Codex 的 Skills 也采用目录元数据加入口文件的方式，只有命中任务时才读取完整指令。LangGraph、AutoGen 和 CrewAI 更强调工具或能力的注册、策略和执行分层，它们通常不会把工具函数和工作流文档混成一个注册对象。
 
-因此本章采用三条可迁移结论：用目录和摘要完成发现，用工具协议完成加载和持久化，用独立验证器决定经验是否值得保存。Hermes 和这些 Agent 框架都没有把“任务成功”作为无条件写入记忆的充分条件。
+因此本章采用两条已实现的做法：用目录和摘要完成发现，用工具协议完成按需加载。若后续增加技能积累，再用独立验证器决定经验是否值得保存。Hermes 和这些 Agent 框架都没有把“任务成功”作为无条件写入记忆的充分条件。
 
 可继续阅读：[Hermes Agent](https://github.com/NousResearch/hermes-agent)、[Claude Code Skills](https://docs.anthropic.com/en/docs/claude-code/skills)、[OpenAI Codex Skills](https://developers.openai.com/codex/skills/)、[LangGraph Tool Calling](https://langchain-ai.github.io/langgraph/how-tos/tool-calling/)。
 
@@ -429,5 +431,5 @@ Claude Code 的 `SKILL.md` 约定把技能的触发描述和详细步骤分开�
 
 本章在工具系统的基础上引入了 Skill。工具是执行单个动作的能力，Skill 是完成一类任务的工作方法。通过 Skill 注册表、Skill 加载器和渐进式加载机制，Agent 可以根据用户目标选择合适的 Skill，根据指定工作流程来完成工作。
 
-在此基础上，技能积累让 Agent 能够在任务成功并验证结果后，把已经奏效的方法提炼为新 Skill，或补充已有 Skill，这样让agent就拥有了自进化的一个能力，这作为一个个人任务助手来说是一个非常重要的能力，根据用户的使用习惯以及日常工作来使得自己更加适配用户的需求。
+当前版本实现了 Skill 的发现、摘要注入和按需加载，并提供代码审查示例。技能积累不属于当前实现，可在后续需要时作为独立扩展加入。
 

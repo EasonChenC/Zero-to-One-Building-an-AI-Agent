@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+<title id="title">本地记忆模块的读取与写入</title>
+<desc id="desc">上半部分说明每次任务如何经过小模型门控后按需检索记忆。下半部分说明通过 save_note 显式保存事实、定期整理聊天记录，并生成 MEMORY.md。</desc>
+<defs>
+  <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+    <path d="M0 0 L0 6 L9 3 Z" fill="#111"/>
+  </marker>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #111; }
+    .title { font-size: 36px; font-weight: 700; }
+    .subtitle { font-size: 18px; fill: #555; }
+    .section { font-size: 22px; font-weight: 700; }
+    .label { font-size: 20px; font-weight: 600; }
+    .body { font-size: 16px; fill: #555; }
+    .note { font-size: 15px; fill: #555; }
+    .card { stroke: #111; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #111; stroke-width: 1.7; marker-end: url(#arrow); }
+  </style>
+</defs>
+<rect width="1280" height="800" fill="#fff"/>
+<text class="title" x="38" y="55">本地记忆模块的读取与写入</text>
+<text class="subtitle" x="40" y="87">SQLite 保存会话、事实和事件；小模型控制何时检索，整理流程负责提炼聊天记忆。</text>
+
+<!-- Read flow -->
+<rect x="30" y="115" width="1220" height="300" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text class="section" x="52" y="153" fill="#1239c9">一、任务开始时按需检索</text>
+<text class="body" x="53" y="181">只有当前任务可能用到长期记忆时，才查询数据库。</text>
+
+<rect class="card" x="55" y="220" width="230" height="105" rx="9" fill="#f8dadd" stroke="#f13a51"/>
+<circle cx="78" cy="243" r="15" fill="#f13a51"/>
+<text x="73" y="249" font-size="16" fill="#fff">1</text>
+<text class="label" x="101" y="258">用户提出任务</text>
+<text class="body" x="101" y="291">当前问题或目标</text>
+
+<rect class="card" x="360" y="220" width="230" height="105" rx="9" fill="#dbe5ff" stroke="#1239c9"/>
+<circle cx="383" cy="243" r="15" fill="#1239c9"/>
+<text x="378" y="249" font-size="16" fill="#fff">2</text>
+<text class="label" x="406" y="258">小模型判断</text>
+<text class="body" x="406" y="291">是否需要记忆和查询词</text>
+
+<rect class="card" x="665" y="220" width="250" height="105" rx="9" fill="#f0f0f0"/>
+<circle cx="688" cy="243" r="15" fill="#1239c9"/>
+<text x="683" y="249" font-size="16" fill="#fff">3</text>
+<text class="label" x="711" y="258">查询 SQLite</text>
+<text class="body" x="711" y="291">需要时搜索 facts / episodes</text>
+
+<rect class="card" x="990" y="220" width="230" height="105" rx="9" fill="#e4f8e5" stroke="#20c536"/>
+<circle cx="1013" cy="243" r="15" fill="#168b2b"/>
+<text x="1008" y="249" font-size="16" fill="#fff">4</text>
+<text class="label" x="1036" y="258">Agent 执行任务</text>
+<text class="body" x="1036" y="291">问题 + 少量相关记忆</text>
+
+<path class="arrow" d="M285 272 H352"/>
+<path class="arrow" d="M590 272 H657"/>
+<text class="note" x="600" y="252">需要时</text>
+<path class="arrow" d="M915 272 H982"/>
+<text class="note" x="920" y="252">检索结果</text>
+<text class="note" x="361" y="360">不需要记忆时跳过 SQLite 查询，直接继续当前任务。</text>
+<text class="note" x="666" y="385">使用 FTS5 关键词检索，结果数量受限；没有命中时照常执行。</text>
+
+<!-- Write flow -->
+<rect x="30" y="440" width="1220" height="330" fill="#fff" stroke="#111" stroke-width="1.5"/>
+<text class="section" x="52" y="478" fill="#168b2b">二、任务结束后保存和整理</text>
+<text class="body" x="53" y="506">有两种方式把值得保留的内容写进长期记忆。</text>
+
+<!-- Explicit save -->
+<rect x="55" y="535" width="555" height="145" rx="8" fill="#fffaf0" stroke="#d69b21" stroke-width="1.5"/>
+<text class="label" x="77" y="568">方式一：Agent 调用 save_note</text>
+<rect class="card" x="80" y="589" width="210" height="62" rx="7" fill="#fff"/>
+<text class="label" x="113" y="627">save_note</text>
+<path class="arrow" d="M290 620 H365"/>
+<rect class="card" x="375" y="589" width="205" height="62" rx="7" fill="#e4f8e5" stroke="#20c536"/>
+<text class="label" x="449" y="615">facts 表</text>
+<text class="note" x="399" y="640">稳定事实和偏好</text>
+
+<!-- Consolidation -->
+<rect x="650" y="535" width="575" height="145" rx="8" fill="#f5f7ff" stroke="#5478d2" stroke-width="1.5"/>
+<text class="label" x="672" y="568">方式二：定期整理聊天记录</text>
+<rect class="card" x="675" y="589" width="145" height="62" rx="7" fill="#fff"/>
+<text class="label" x="708" y="627">chat_log</text>
+<path class="arrow" d="M820 620 H853"/>
+<rect class="card" x="863" y="589" width="150" height="62" rx="7" fill="#dbe5ff" stroke="#5478d2"/>
+<text class="label" x="886" y="615">每 N 轮整理</text>
+<text class="note" x="894" y="640">小模型提炼</text>
+<path class="arrow" d="M1013 620 H1046"/>
+<rect class="card" x="1056" y="589" width="145" height="62" rx="7" fill="#e4f8e5" stroke="#20c536"/>
+<text class="label" x="1073" y="615">facts +</text>
+<text class="label" x="1073" y="639">episodes</text>
+
+<!-- Human-readable mirror -->
+<rect x="55" y="704" width="1170" height="42" rx="7" fill="#eee6fa" stroke="#8a5bc7" stroke-width="1.5"/>
+<text class="label" x="77" y="732">每轮任务完成后：从 facts 和 episodes 重新生成 MEMORY.md，供人查看；Agent 检索仍然查询 SQLite。</text>
+</svg>

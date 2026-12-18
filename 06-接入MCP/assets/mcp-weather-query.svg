@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif" role="img" aria-labelledby="title desc"><title id="title">查杭州明天的天气</title><desc id="desc">启动时发现并注册工具。用户提问后，执行器通过高德 MCP 查询杭州预报，再将结果交给模型。</desc><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3 Z" fill="#111"/></marker></defs><rect width="1200" height="570" fill="white"/>
+<text x="36" y="60" font-size="39" fill="#111">查杭州明天的天气</text>
+<text x="38" y="99" font-size="20" fill="#555">启动时取得工具定义；用户提问后，才把城市参数发给高德。</text>
+<rect x="30" y="130" width="1140" height="198" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="52" y="166" font-size="23" fill="#1239c9">启动时 · 发现并注册工具</text>
+<rect x="50" y="188" width="244" height="118" rx="6" fill="#f0f0f0" stroke="#111" stroke-width="1.5"/>
+<text x="66" y="219" font-size="21" fill="#111">连接高德 MCP</text>
+<text x="66" y="253" font-size="18" fill="#1239c9">MCPAdapter</text>
+<text x="66" y="283" font-size="17" fill="#555">使用服务地址与密钥</text>
+<path d="M294 247 h34" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="335" y="188" width="244" height="118" rx="6" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="351" y="219" font-size="21" fill="#111">读取工具目录</text>
+<text x="351" y="253" font-size="18" fill="#1239c9">adapter.list_tools()</text>
+<text x="351" y="283" font-size="17" fill="#555">获得名称、描述和参数定义</text>
+<path d="M579 247 h34" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="620" y="188" width="244" height="118" rx="6" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="636" y="219" font-size="21" fill="#111">筛选天气工具</text>
+<text x="636" y="253" font-size="18" fill="#1239c9">ToolRegistry</text>
+<text x="636" y="283" font-size="17" fill="#555">按允许名单注册工具</text>
+<path d="M864 247 h34" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="905" y="188" width="244" height="118" rx="6" fill="#dbe5ff" stroke="#1239c9" stroke-width="1.5"/>
+<text x="921" y="219" font-size="21" fill="#111">绑定给主模型</text>
+<text x="921" y="253" font-size="18" fill="#1239c9">工具定义包含 city</text>
+<text x="921" y="283" font-size="17" fill="#555">模型可选择天气查询</text>
+<rect x="30" y="350" width="1140" height="198" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="52" y="386" font-size="23" fill="#168b2b">用户提问后 · 查询并返回预报</text>
+<rect x="50" y="408" width="244" height="118" rx="6" fill="#f8dadd" stroke="#111" stroke-width="1.5"/>
+<text x="66" y="439" font-size="21" fill="#111">模型选择天气工具</text>
+<text x="66" y="473" font-size="18" fill="#168b2b">“杭州明天的天气？”</text>
+<text x="66" y="503" font-size="17" fill="#555">参数：city = 杭州市</text>
+<path d="M294 467 h34" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="335" y="408" width="244" height="118" rx="6" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="351" y="439" font-size="21" fill="#111">执行器检查权限</text>
+<text x="351" y="473" font-size="18" fill="#168b2b">tool.ainvoke(args)</text>
+<text x="351" y="503" font-size="17" fill="#555">Client 发出 tools/call</text>
+<path d="M579 467 h34" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="620" y="408" width="244" height="118" rx="6" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="636" y="439" font-size="21" fill="#111">高德返回城市预报</text>
+<text x="636" y="473" font-size="18" fill="#168b2b">forecasts</text>
+<text x="636" y="503" font-size="17" fill="#555">包含日期和天气信息</text>
+<path d="M864 467 h34" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="905" y="408" width="244" height="118" rx="6" fill="#e4f8e5" stroke="#168b2b" stroke-width="1.5"/>
+<text x="921" y="439" font-size="21" fill="#111">模型回答用户</text>
+<text x="921" y="473" font-size="18" fill="#168b2b">Harness 回传 ToolMessage</text>
+<text x="921" y="503" font-size="17" fill="#555">按杭州当地日期选出明天</text>
+</svg>

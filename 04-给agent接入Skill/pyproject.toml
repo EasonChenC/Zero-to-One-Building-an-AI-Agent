@@ -3,6 +3,7 @@ name = "03-agent-tools"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "ipykernel>=7.4.0",
     "langchain-anthropic>=1.2,<1.3",
 ]
 

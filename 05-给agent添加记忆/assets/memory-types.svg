@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img">
+<title>Agent 记忆的实用分类</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3 Z" fill="#111"/></marker></defs>
+<rect width="1200" height="700" fill="white"/>
+<text x="36" y="61" font-size="39" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Agent 记忆的实用分类</text>
+<text x="38" y="100" font-size="20" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">按信息用途选择保存形式，实际项目可以组合这些类型。</text>
+<text x="38" y="157" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">当前交互</text>
+<rect x="38" y="178" width="240" height="74" rx="11" fill="#f8dadd" stroke="#f13a51" stroke-width="1.7"/>
+<text x="62" y="223" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">用户输入和工具结果</text>
+<path d="M278 215 H368" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="382" y="157" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">按使用目标整理信息</text>
+<path d="M398 178 V567" fill="none" stroke="#111" stroke-width="1.7"/>
+<path d="M398 215 H450" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M398 327 H450" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M398 439 H450" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M398 551 H450" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="462" y="178" width="280" height="74" fill="#e4f8e5" stroke="#20c536" stroke-width="1.7"/>
+<text x="482" y="210" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">短期记忆</text>
+<text x="482" y="238" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">当前会话、任务状态、摘要</text>
+<rect x="462" y="290" width="280" height="74" fill="white" stroke="#111" stroke-width="1.7"/>
+<text x="482" y="322" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">语义记忆</text>
+<text x="482" y="350" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">稳定事实、用户偏好、项目约定</text>
+<rect x="462" y="402" width="280" height="74" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="1.7"/>
+<text x="482" y="434" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">情景记忆</text>
+<text x="482" y="462" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">带时间和结果的过去事件</text>
+<rect x="462" y="514" width="280" height="74" fill="#dbe5ff" stroke="#1239c9" stroke-width="1.7"/>
+<text x="482" y="546" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">程序性记忆</text>
+<text x="482" y="574" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">可复用的工作流程和规则</text>
+<text x="815" y="157" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">常见保存位置</text>
+<rect x="815" y="178" width="347" height="74" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="837" y="210" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">会话状态 / Checkpointer</text>
+<text x="837" y="238" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">按会话恢复正在进行的交互</text>
+<rect x="815" y="290" width="347" height="74" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="837" y="322" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">结构化数据库 / Key-Value Store</text>
+<text x="837" y="350" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">按用户、项目和字段读取更新</text>
+<rect x="815" y="402" width="347" height="74" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="837" y="434" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">文本记录 + 关键词或向量索引</text>
+<text x="837" y="462" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">检索过去的任务和事件</text>
+<rect x="815" y="514" width="347" height="74" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="837" y="546" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Skill 文件</text>
+<text x="837" y="574" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">保存明确的流程和操作方法</text>
+<path d="M742 215 H807" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M742 327 H807" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M742 439 H807" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M742 551 H807" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M36 636 H1164" fill="none" stroke="#111" stroke-width="1.7"/>
+<text x="38" y="672" font-size="15" fill="#666" font-family="Consolas, monospace">AGENT MEMORY / 02</text>
+<text x="330" y="672" font-size="18" fill="#444" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">程序性记忆通常由 Skill 管理，不必重复塞进用户资料库。</text>
+</svg>

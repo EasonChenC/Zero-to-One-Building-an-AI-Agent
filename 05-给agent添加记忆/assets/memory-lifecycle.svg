@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img">
+<title>记忆的读取和写入流程</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L0 6 L8 3 Z" fill="#111"/></marker></defs>
+<rect width="1200" height="700" fill="white"/>
+<text x="36" y="61" font-size="39" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">记忆的读取和写入流程</text>
+<text x="38" y="100" font-size="20" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">相关内容按需提供给模型，新信息经过来源、范围和冲突检查再保存。</text>
+<text x="38" y="151" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">读取路径：任务开始时找出需要的信息</text>
+<rect x="38" y="174" width="188" height="74" rx="11" fill="#f8dadd" stroke="#f13a51" stroke-width="1.7"/>
+<text x="59" y="205" font-size="19" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">当前任务</text>
+<text x="59" y="232" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">用户、项目、目标</text>
+<rect x="286" y="174" width="192" height="74" fill="#f0f0f0" stroke="#111" stroke-width="1.5"/>
+<text x="308" y="205" font-size="19" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">范围过滤</text>
+<text x="308" y="232" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">限定用户或项目</text>
+<rect x="538" y="174" width="192" height="74" fill="#e4f8e5" stroke="#20c536" stroke-width="1.5"/>
+<text x="560" y="205" font-size="19" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">检索候选</text>
+<text x="560" y="232" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">关键词和语义匹配</text>
+<rect x="790" y="174" width="192" height="74" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="812" y="205" font-size="19" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">排序和筛选</text>
+<text x="812" y="232" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">相关性、时间、来源</text>
+<rect x="1042" y="174" width="120" height="74" rx="9" fill="#d6d8dc" stroke="#111" stroke-width="1.5"/>
+<text x="1071" y="220" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">LLM</text>
+<path d="M226 211 H280" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M478 211 H532" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M730 211 H784" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M982 211 H1036" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="38" y="322" font-size="21" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">写入路径：任务结束后决定哪些信息值得留下</text>
+<rect x="38" y="351" width="188" height="80" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="58" y="384" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">候选信息</text>
+<text x="58" y="412" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">明确要求或已验证</text>
+<rect x="286" y="351" width="192" height="80" fill="#f0f0f0" stroke="#111" stroke-width="1.5"/>
+<text x="308" y="384" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">校验来源和范围</text>
+<text x="308" y="412" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">用户、项目或会话</text>
+<rect x="538" y="351" width="192" height="80" fill="#f0f0f0" stroke="#111" stroke-width="1.5"/>
+<text x="560" y="384" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">重复与冲突检查</text>
+<text x="560" y="412" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">决定新增或更新</text>
+<rect x="790" y="351" width="192" height="80" fill="#e4f8e5" stroke="#20c536" stroke-width="1.5"/>
+<text x="812" y="384" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">写入持久存储</text>
+<text x="812" y="412" font-size="16" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">附来源和时间</text>
+<rect x="1042" y="351" width="120" height="80" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="1062" y="384" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">过期、</text>
+<text x="1062" y="412" font-size="18" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">修正、删除</text>
+<path d="M226 391 H280" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M478 391 H532" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M730 391 H784" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M982 391 H1036" fill="none" stroke="#111" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="38" y="488" width="536" height="89" fill="#f0f0f0" stroke="#f0f0f0" stroke-width="1.5"/>
+<text x="58" y="523" font-size="19" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">每条记忆建议保留</text>
+<text x="58" y="555" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">内容 · 适用范围 · 来源 · 记录时间 · 有效期</text>
+<rect x="612" y="488" width="550" height="89" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="632" y="523" font-size="19" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">检索不到或证据冲突时</text>
+<text x="632" y="555" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">询问用户或说明不确定，不把猜测当成事实</text>
+<path d="M36 636 H1164" fill="none" stroke="#111" stroke-width="1.7"/>
+<text x="38" y="672" font-size="15" fill="#666" font-family="Consolas, monospace">AGENT MEMORY / 03</text>
+<text x="330" y="672" font-size="18" fill="#444" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">可靠的记忆系统既要能找回，也要能识别旧信息和不确定信息。</text>
+</svg>

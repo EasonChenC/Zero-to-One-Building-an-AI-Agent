@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif" role="img" aria-labelledby="title desc"><title id="title">从建立连接到拿到工具目录</title><desc id="desc">以采用初始化握手的协议版本为例，沿箭头从上往下读。</desc><defs><marker id="arr" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs><rect width="1200" height="590" fill="white"/>
+<text x="36" y="56" font-size="36" text-anchor="start" fill="#111">从建立连接到拿到工具目录</text>
+<text x="38" y="93" font-size="20" text-anchor="start" fill="#555">以采用初始化握手的协议版本为例，沿箭头从上往下读。</text>
+<rect x="30" y="116" width="1140" height="406" fill="white" stroke="#111" stroke-width="1.5"/>
+<rect x="134" y="132" width="212" height="42" rx="6" fill="#dbe5ff" stroke="#111"/>
+<text x="240" y="160" font-size="21" text-anchor="middle" fill="#111">MCP Client</text>
+<path d="M240 174 V510" stroke="#999" stroke-dasharray="5 6"/>
+<rect x="854" y="132" width="212" height="42" rx="6" fill="#e4f8e5" stroke="#111"/>
+<text x="960" y="160" font-size="21" text-anchor="middle" fill="#111">MCP Server</text>
+<path d="M960 174 V510" stroke="#999" stroke-dasharray="5 6"/>
+<circle cx="58" cy="216" r="14" fill="#1239c9"/>
+<text x="58" y="222" font-size="16" text-anchor="middle" fill="white">1</text>
+<text x="600" y="208" font-size="19" text-anchor="middle" fill="#1239c9">initialize  ·  提交协议版本与客户端能力</text>
+<path d="M240 216 H960" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arr)"/>
+<circle cx="58" cy="286" r="14" fill="#1239c9"/>
+<text x="58" y="292" font-size="16" text-anchor="middle" fill="white">2</text>
+<text x="600" y="278" font-size="19" text-anchor="middle" fill="#1239c9">初始化响应  ·  返回协议版本与服务端能力</text>
+<path d="M960 286 H240" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arr)"/>
+<circle cx="58" cy="356" r="14" fill="#1239c9"/>
+<text x="58" y="362" font-size="16" text-anchor="middle" fill="white">3</text>
+<text x="600" y="348" font-size="19" text-anchor="middle" fill="#1239c9">notifications/initialized  ·  客户端准备就绪</text>
+<path d="M240 356 H960" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arr)"/>
+<circle cx="58" cy="426" r="14" fill="#168b2b"/>
+<text x="58" y="432" font-size="16" text-anchor="middle" fill="white">4</text>
+<text x="600" y="418" font-size="19" text-anchor="middle" fill="#168b2b">tools/list  ·  请求工具目录</text>
+<path d="M240 426 H960" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arr)"/>
+<circle cx="58" cy="496" r="14" fill="#168b2b"/>
+<text x="58" y="502" font-size="16" text-anchor="middle" fill="white">5</text>
+<text x="600" y="488" font-size="19" text-anchor="middle" fill="#168b2b">返回工具定义  ·  name、description、inputSchema</text>
+<path d="M960 496 H240" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="40" y="562" font-size="18" text-anchor="start" fill="#444">例如，搜索工具可在 inputSchema 中声明 query 为必填字符串；这一步还没有执行搜索。</text>
+</svg>

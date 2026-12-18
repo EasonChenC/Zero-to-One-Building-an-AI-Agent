@@ -34,10 +34,10 @@ def build_harness(settings: Settings) -> WorkspaceHarness:
         name="ask_user",
         description="当缺少完成任务所需的信息时向用户提问。由 Harness 接管并等待用户回答。",
     )
-    registry = ToolRegistry([ask_user, *file_tools, *build_skill_tools(skill_registry, skills_root)])
+    registry = ToolRegistry([ask_user, *file_tools, *build_skill_tools(skill_registry)])
     policy = ToolPolicy(
         allowed_tools=registry.names(),
-        require_confirmation=frozenset({"write_file", "create_skill", "update_skill"}),
+        require_confirmation=frozenset({"write_file"}),
     )
     executor = ToolExecutor(registry, policy)
     system_prompt = load_system_prompt(skill_summaries=skill_registry.summaries())

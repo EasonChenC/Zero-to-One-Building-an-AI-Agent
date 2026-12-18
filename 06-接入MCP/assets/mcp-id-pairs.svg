@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif" role="img" aria-labelledby="title desc"><title id="title">同一次搜索，两个 ID 怎样配对？</title><desc id="desc">示例中，蓝色标出模型对话里的工具调用，绿色标出 MCP 连接上的请求。</desc><defs><marker id="arr" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#111"/></marker></defs><rect width="1200" height="520" fill="white"/>
+<text x="36" y="56" font-size="36" text-anchor="start" fill="#111">同一次搜索，两个 ID 怎样配对？</text>
+<text x="38" y="93" font-size="20" text-anchor="start" fill="#555">示例中，蓝色标出模型对话里的工具调用，绿色标出 MCP 连接上的请求。</text>
+<rect x="30" y="116" width="1140" height="336" fill="white" stroke="#111" stroke-width="1.5"/>
+<rect x="69" y="132" width="212" height="42" rx="6" fill="#f8dadd" stroke="#111"/>
+<text x="175" y="160" font-size="21" text-anchor="middle" fill="#111">主模型</text>
+<path d="M175 174 V440" stroke="#999" stroke-dasharray="5 6"/>
+<rect x="494" y="132" width="212" height="42" rx="6" fill="#dbe5ff" stroke="#111"/>
+<text x="600" y="160" font-size="21" text-anchor="middle" fill="#111">Harness / Client</text>
+<path d="M600 174 V440" stroke="#999" stroke-dasharray="5 6"/>
+<rect x="914" y="132" width="212" height="42" rx="6" fill="#e4f8e5" stroke="#111"/>
+<text x="1020" y="160" font-size="21" text-anchor="middle" fill="#111">MCP Server</text>
+<path d="M1020 174 V440" stroke="#999" stroke-dasharray="5 6"/>
+<circle cx="58" cy="216" r="14" fill="#1239c9"/>
+<text x="58" y="222" font-size="16" text-anchor="middle" fill="white">1</text>
+<text x="387" y="208" font-size="19" text-anchor="middle" fill="#1239c9">tool_calls  ·  id = call_7</text>
+<path d="M175 216 H600" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arr)"/>
+<circle cx="58" cy="286" r="14" fill="#168b2b"/>
+<text x="58" y="292" font-size="16" text-anchor="middle" fill="white">2</text>
+<text x="810" y="278" font-size="19" text-anchor="middle" fill="#168b2b">tools/call  ·  id = 42</text>
+<path d="M600 286 H1020" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arr)"/>
+<circle cx="58" cy="356" r="14" fill="#168b2b"/>
+<text x="58" y="362" font-size="16" text-anchor="middle" fill="white">3</text>
+<text x="810" y="348" font-size="19" text-anchor="middle" fill="#168b2b">搜索结果或错误  ·  id = 42</text>
+<path d="M1020 356 H600" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arr)"/>
+<circle cx="58" cy="426" r="14" fill="#1239c9"/>
+<text x="58" y="432" font-size="16" text-anchor="middle" fill="white">4</text>
+<text x="387" y="418" font-size="19" text-anchor="middle" fill="#1239c9">ToolMessage  ·  tool_call_id = call_7</text>
+<path d="M600 426 H175" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arr)"/>
+<text x="40" y="492" font-size="18" text-anchor="start" fill="#444">如果搜索失败，Harness 仍用 call_7 返回错误工具消息，模型才能知道哪一次调用失败了。</text>
+</svg>

@@ -24,13 +24,6 @@ class NamedRegistry(Generic[ItemT]):
             raise ValueError(f"名称已存在：{name}")
         self._items[name] = item
 
-    def replace(self, item: ItemT) -> None:
-        """替换同名对象，用于文件内容更新后的内存索引同步。"""
-        name = getattr(item, "name", "")
-        if name not in self._items:
-            raise KeyError(f"名称不存在：{name}")
-        self._items[name] = item
-
     def get(self, name: str) -> ItemT | None:
         return self._items.get(name)
 

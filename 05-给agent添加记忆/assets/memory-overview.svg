@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img">
+<title>Agent 记忆模块：读取与保存</title>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+    <path d="M0 0 L0 6 L8 3 Z" fill="#111"/>
+  </marker>
+</defs>
+<rect width="1200" height="760" fill="white"/>
+<text x="36" y="61" font-size="39" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Agent 记忆模块：读取与保存</text>
+<text x="38" y="100" font-size="20" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">任务开始时找回相关信息，任务结束后再筛选值得保留的内容。</text>
+
+<rect x="30" y="132" width="1140" height="250" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="52" y="171" font-size="23" fill="#1239c9" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">一、任务开始时读取记忆</text>
+<text x="52" y="199" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">只把当前任务需要的少量信息放进模型上下文。</text>
+
+<rect x="48" y="225" width="170" height="116" rx="8" fill="#f8dadd" stroke="#f13a51" stroke-width="1.7"/>
+<circle cx="70" cy="247" r="14" fill="#f13a51"/>
+<text x="65" y="253" font-size="16" fill="white" font-family="Arial, sans-serif">1</text>
+<text x="75" y="286" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">用户提出任务</text>
+<text x="75" y="316" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">问题和项目范围</text>
+
+<rect x="251" y="225" width="202" height="116" fill="#f0f0f0" stroke="#111" stroke-width="1.5"/>
+<circle cx="273" cy="247" r="14" fill="#1239c9"/>
+<text x="268" y="253" font-size="16" fill="white" font-family="Arial, sans-serif">2</text>
+<text x="278" y="286" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">查询 SQLite 记忆</text>
+<text x="278" y="316" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">先限定用户或项目</text>
+
+<rect x="486" y="225" width="202" height="116" fill="white" stroke="#111" stroke-width="1.5"/>
+<circle cx="508" cy="247" r="14" fill="#1239c9"/>
+<text x="503" y="253" font-size="16" fill="white" font-family="Arial, sans-serif">3</text>
+<text x="513" y="286" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">找出相关记忆</text>
+<text x="513" y="316" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">排序后只取少量记录</text>
+
+<rect x="721" y="225" width="202" height="116" fill="#dbe5ff" stroke="#1239c9" stroke-width="1.5"/>
+<circle cx="743" cy="247" r="14" fill="#1239c9"/>
+<text x="738" y="253" font-size="16" fill="white" font-family="Arial, sans-serif">4</text>
+<text x="748" y="286" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">加入本轮上下文</text>
+<text x="748" y="316" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">当前问题 + 相关记忆</text>
+
+<rect x="956" y="225" width="196" height="116" rx="8" fill="#d6d8dc" stroke="#111" stroke-width="1.5"/>
+<circle cx="978" cy="247" r="14" fill="#1239c9"/>
+<text x="973" y="253" font-size="16" fill="white" font-family="Arial, sans-serif">5</text>
+<text x="983" y="286" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">Agent 处理任务</text>
+<text x="983" y="316" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">根据上下文回答</text>
+
+<path d="M218 283 H245" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M453 283 H480" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M688 283 H715" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M923 283 H950" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+<rect x="30" y="404" width="1140" height="250" fill="white" stroke="#111" stroke-width="1.5"/>
+<text x="52" y="443" font-size="23" fill="#168b2b" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">二、任务结束后筛选并保存</text>
+<text x="52" y="471" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">一次性答案通常留在会话里，明确要求或确认过的长期信息再进入记忆库。</text>
+
+<rect x="48" y="497" width="245" height="116" fill="#f0f0f0" stroke="#111" stroke-width="1.5"/>
+<circle cx="70" cy="519" r="14" fill="#168b2b"/>
+<text x="65" y="525" font-size="16" fill="white" font-family="Arial, sans-serif">1</text>
+<text x="75" y="558" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">产生记忆候选</text>
+<text x="75" y="588" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">来自用户要求或已确认信息</text>
+
+<rect x="337" y="497" width="245" height="116" fill="white" stroke="#111" stroke-width="1.5"/>
+<circle cx="359" cy="519" r="14" fill="#168b2b"/>
+<text x="354" y="525" font-size="16" fill="white" font-family="Arial, sans-serif">2</text>
+<text x="364" y="558" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">判断是否值得保存</text>
+<text x="364" y="588" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">不适合长期复用就跳过</text>
+
+<rect x="626" y="497" width="245" height="116" fill="#f0f0f0" stroke="#111" stroke-width="1.5"/>
+<circle cx="648" cy="519" r="14" fill="#168b2b"/>
+<text x="643" y="525" font-size="16" fill="white" font-family="Arial, sans-serif">3</text>
+<text x="653" y="558" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">检查来源和范围</text>
+<text x="653" y="588" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">处理重复、冲突和有效期</text>
+
+<rect x="915" y="497" width="237" height="116" fill="#e4f8e5" stroke="#20c536" stroke-width="1.7"/>
+<circle cx="937" cy="519" r="14" fill="#168b2b"/>
+<text x="932" y="525" font-size="16" fill="white" font-family="Arial, sans-serif">4</text>
+<text x="942" y="558" font-size="20" fill="#111" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">写入或更新 SQLite</text>
+<text x="942" y="588" font-size="17" fill="#555" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">保存内容、来源和时间</text>
+
+<path d="M293 555 H330" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M582 555 H619" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+<path d="M871 555 H908" fill="none" stroke="#111" stroke-width="1.7" marker-end="url(#arrow)"/>
+
+<path d="M36 689 H1164" fill="none" stroke="#111" stroke-width="1.7"/>
+<text x="38" y="725" font-size="15" fill="#666" font-family="Consolas, monospace">AGENT MEMORY / 01</text>
+<text x="330" y="725" font-size="18" fill="#444" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif">上面是读取路径，下面是保存路径，两者通过同一个 SQLite 记忆库衔接。</text>
+</svg>

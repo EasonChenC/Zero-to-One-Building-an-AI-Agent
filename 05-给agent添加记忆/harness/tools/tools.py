@@ -1,4 +1,4 @@
-"""本章内置文件工具，所有路径都必须位于工作区目录内。"""
+"""工作区文件和 Skill 工具定义。"""
 
 from __future__ import annotations
 
@@ -6,6 +6,8 @@ from pathlib import Path
 from typing import Any
 
 from langchain_core.tools import StructuredTool
+
+from ..skills.registry import SkillRegistry
 
 
 MAX_READ_CHARS = 20_000
@@ -61,3 +63,17 @@ class WorkspaceFileTools:
 
 def build_file_tools(workspace_root: Path) -> list[Any]:
     return WorkspaceFileTools(workspace_root).tools()
+
+
+def build_skill_tools(registry: SkillRegistry) -> list[StructuredTool]:
+    """构造按需加载 Skill 正文的工具。"""
+
+    def load_skill(name: str) -> str:
+        """加载指定 Skill 的完整工作流程。"""
+        return f"已加载 Skill：{name}\n\n{registry.load(name)}"
+
+    return [StructuredTool.from_function(
+        load_skill,
+        name="load_skill",
+        description="按名称加载 Skill 的完整工作流程。",
+    )]
