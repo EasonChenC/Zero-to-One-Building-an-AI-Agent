@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-labelledby="title desc">
+<title id="title">一份有效上下文的组成</title>
+<desc id="desc">上下文窗口由系统提示、工具、示例、消息历史四部分组成。目标是找到尽可能小的一组高信号 token，而不是塞得最多。</desc>
+<style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#253d40}.ink{stroke:#294447;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}</style>
+<defs>
+<pattern id="paper" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r="1" fill="#c1b69e" opacity=".35"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#294447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1120" height="560" rx="22" fill="#fff7e7"/><rect width="1120" height="560" rx="22" fill="url(#paper)"/>
+<text x="44" y="64" font-size="36" font-weight="700">一份有效上下文，里面放什么？</text>
+<text x="45" y="100" font-size="20">不是塞得越多越好，而是挑出最小的那一组高信号 token。</text>
+
+<!-- 左上：系统提示 -->
+<g transform="translate(52 148) rotate(-1.5)"><rect class="ink" width="310" height="128" rx="10" fill="#fffdf4"/>
+<rect x="0" y="0" width="310" height="40" rx="10" fill="#ffdf84"/><path d="M0 30 H310 V 40 H0 Z" fill="#ffdf84"/>
+<text x="18" y="28" font-size="19" font-weight="700">系统提示</text>
+<text x="18" y="70" font-size="15">站在「恰当的高度」：别把 if-else 硬编码进去，</text>
+<text x="18" y="94" font-size="15">也别只给一句模糊口号。</text>
+<text x="18" y="118" font-size="14" fill="#7a6336">从最小提示开始，按失败模式往上补。</text></g>
+
+<!-- 左下：工具 -->
+<g transform="translate(52 334) rotate(1.2)"><rect class="ink" width="310" height="128" rx="10" fill="#fffdf4"/>
+<rect x="0" y="0" width="310" height="40" rx="10" fill="#dabff1"/><path d="M0 30 H310 V 40 H0 Z" fill="#dabff1"/>
+<text x="18" y="28" font-size="19" font-weight="700">工具</text>
+<text x="18" y="70" font-size="15">自包含、对错误健壮、用途清清楚楚。</text>
+<text x="18" y="94" font-size="15">说清「什么情况该用哪个」——</text>
+<text x="18" y="118" font-size="15">工程师说不清，Agent 只会更糊涂。</text></g>
+
+<!-- 右上：示例 -->
+<g transform="translate(758 148) rotate(1.5)"><rect class="ink" width="310" height="128" rx="10" fill="#fffdf4"/>
+<rect x="0" y="0" width="310" height="40" rx="10" fill="#c7e8a5"/><path d="M0 30 H310 V 40 H0 Z" fill="#c7e8a5"/>
+<text x="18" y="28" font-size="19" font-weight="700">示例</text>
+<text x="18" y="70" font-size="15">挑一组多样、典型的例子，</text>
+<text x="18" y="94" font-size="15">胜过把一长串边缘情况全堆进去。</text>
+<text x="18" y="118" font-size="14" fill="#4d6b3c">对模型来说，示例就是「一图胜千言」。</text></g>
+
+<!-- 右下：消息历史 -->
+<g transform="translate(758 334) rotate(-1.2)"><rect class="ink" width="310" height="128" rx="10" fill="#fffdf4"/>
+<rect x="0" y="0" width="310" height="40" rx="10" fill="#b9ddfa"/><path d="M0 30 H310 V 40 H0 Z" fill="#b9ddfa"/>
+<text x="18" y="28" font-size="19" font-weight="700">消息历史</text>
+<text x="18" y="70" font-size="15">对话、工具调用和结果，都会留在这里。</text>
+<text x="18" y="94" font-size="15">原则只有四个字：</text>
+<text x="18" y="118" font-size="15" font-weight="700">信息丰富，但要紧凑。</text></g>
+
+<!-- 中心：上下文窗口 -->
+<path d="M366 268 C388 268 402 268 420 268" fill="none" stroke="#294447" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M366 402 C388 402 402 402 420 402" fill="none" stroke="#294447" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M754 268 C736 268 722 268 704 268" fill="none" stroke="#294447" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah)"/>
+<path d="M754 402 C736 402 722 402 704 402" fill="none" stroke="#294447" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah)"/>
+
+<rect class="ink" x="424" y="150" width="276" height="322" rx="14" fill="#fffdf4"/>
+<path d="M424 165 Q424 150 439 150 H 685 Q 700 150 700 165 V 198 H 424 Z" fill="#508782" stroke="#294447" stroke-width="3" stroke-linejoin="round"/>
+<text x="562" y="182" font-size="19" font-weight="700" text-anchor="middle" fill="#fff7e7">上下文窗口</text>
+<rect class="ink" x="442" y="214" width="240" height="42" rx="6" fill="#ffdf84"/><text x="456" y="241" font-size="16">系统提示</text>
+<rect class="ink" x="442" y="266" width="240" height="42" rx="6" fill="#dabff1"/><text x="456" y="293" font-size="16">工具定义</text>
+<rect class="ink" x="442" y="318" width="240" height="42" rx="6" fill="#c7e8a5"/><text x="456" y="345" font-size="16">示例</text>
+<rect class="ink" x="442" y="370" width="240" height="42" rx="6" fill="#b9ddfa"/><text x="456" y="397" font-size="16">消息历史</text>
+<path d="M446 440 Q562 452 678 440" fill="none" stroke="#c8b98f" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+<text x="562" y="458" font-size="14" text-anchor="middle" fill="#6b7c7a">信息丰富，但紧凑</text>
+
+<!-- 底部结论 -->
+<path d="M62 492 C300 500 820 500 1058 492" fill="none" stroke="#e2d5b8" stroke-width="2" stroke-linecap="round"/>
+<text x="560" y="532" font-size="21" font-weight="700" text-anchor="middle">指导原则：找到尽可能小的一组高信号 token，让期望结果出现的概率最大化。</text>
+</svg>

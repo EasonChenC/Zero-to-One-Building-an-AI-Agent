@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" role="img" aria-labelledby="title desc">
+<title id="title">通用认知架构，还是领域特定架构？</title>
+<desc id="desc">左边是一张万能流程图，谁都能套；右边是 AlphaCodium 的 flow engineering：写测试、生成候选解、跑测试、看失败用例再改，步骤顺序由工程师写进流程，只针对特定问题。</desc>
+<style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#253d40}.ink{stroke:#294447;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}</style>
+<defs>
+<pattern id="paper" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r="1" fill="#c1b69e" opacity=".35"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#294447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#bd5d40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1120" height="540" rx="22" fill="#fff7e7"/><rect width="1120" height="540" rx="22" fill="url(#paper)"/>
+
+<text x="44" y="64" font-size="36" font-weight="700">通用认知架构，还是领域特定架构？</text>
+<text x="45" y="100" font-size="20">把「该怎么干」写进代码，也是和模型沟通的一种方式。</text>
+
+<!-- 左：通用 -->
+<rect class="ink" x="50" y="132" width="396" height="264" rx="14" fill="#fffdf4"/>
+<text x="70" y="166" font-size="21" font-weight="700">通用认知架构</text>
+<text x="70" y="190" font-size="14" fill="#6b7c7a">一张万能流程图，什么任务都能套</text>
+
+<rect class="ink" x="70" y="208" width="354" height="62" rx="10" fill="#dabff1"/>
+<text x="86" y="234" font-size="16" font-weight="700">Plan-and-Solve</text>
+<text x="86" y="256" font-size="13.5">「先写计划，再逐条执行」</text>
+
+<rect class="ink" x="70" y="280" width="354" height="62" rx="10" fill="#b9ddfa"/>
+<text x="86" y="306" font-size="16" font-weight="700">Reflexion</text>
+<text x="86" y="328" font-size="13.5">「任务做完，加一步反思」</text>
+
+<text x="70" y="372" font-size="13.5" fill="#6b7c7a">提升是有的；但放到生产环境，常显得过于通用。</text>
+
+<!-- 右：领域特定 -->
+<rect class="ink" x="470" y="132" width="600" height="264" rx="14" fill="#fffdf4"/>
+<text x="490" y="166" font-size="21" font-weight="700">领域特定架构：AlphaCodium 的 flow engineering</text>
+<text x="490" y="190" font-size="14" fill="#6b7c7a">步骤顺序由工程师事先定好，只服务某类问题</text>
+
+<rect class="ink" x="490" y="206" width="112" height="46" rx="10" fill="#ffe9b0"/><text x="546" y="235" font-size="14.5" text-anchor="middle">写测试</text>
+<path d="M606 229 H 628" fill="none" stroke="#294447" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect class="ink" x="634" y="206" width="128" height="46" rx="10" fill="#c7e8a5"/><text x="698" y="235" font-size="14.5" text-anchor="middle">生成候选解</text>
+<path d="M766 229 H 788" fill="none" stroke="#294447" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect class="ink" x="794" y="206" width="112" height="46" rx="10" fill="#ffdf84"/><text x="850" y="235" font-size="14.5" text-anchor="middle">跑测试</text>
+<path d="M910 229 H 932" fill="none" stroke="#294447" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ah)"/>
+<rect class="ink" x="938" y="206" width="112" height="46" rx="10" fill="#b9ddfa"/><text x="994" y="235" font-size="14.5" text-anchor="middle">通过 → 提交</text>
+
+<path d="M850 256 V 286 H 700 V 262" fill="none" stroke="#bd5d40" stroke-width="2.6" stroke-dasharray="6 5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ahr)"/>
+<rect class="ink" x="606" y="286" width="188" height="46" rx="10" fill="#ffc3a2"/>
+<text x="700" y="315" font-size="14.5" text-anchor="middle">看失败用例，改一版代码</text>
+<text x="490" y="372" font-size="13.5" fill="#6b7c7a">拿去写散文就不灵了；它的「步骤表」是写给这道题的。</text>
+
+<!-- 底部引语 -->
+<rect x="50" y="418" width="1020" height="66" rx="10" fill="#fffdf4" stroke="#294447" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="560" y="458" font-size="19" font-weight="700" text-anchor="middle">「别操心规划了，LLM，我替你做。」——把规划的职责收到工程师手里，用代码说清流程。</text>
+<text x="560" y="512" font-size="14.5" text-anchor="middle" fill="#5b6f6d">生产环境里看到的先进 Agent，几乎都有一套非常领域特定、量身定制的认知架构。</text>
+</svg>

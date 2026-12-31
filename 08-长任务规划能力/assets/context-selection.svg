@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="468" viewBox="0 0 1120 468" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif"><title id="title">L1：长对话的首尾保留与中段裁剪</title><desc id="desc">以80条消息为例，第1至3条和第34至80条保留，第4至33条替换为一条省略标记，视图共51条。</desc><rect width="1120" height="468" fill="#fbfcfe"/>
+<text x="36" y="54" font-size="34" fill="#173850" font-weight="700">L1：80 条消息怎样裁剪？</text>
+<text x="36" y="90" font-size="19" fill="#20354a" font-weight="400">消息数超过 50 时，保留头部 3 条和尾部 47 条，在原位置标出被移出的中段。</text>
+<text x="36" y="135" font-size="20" fill="#334e68" font-weight="600">裁剪前 · 按时间从左到右排列</text>
+<rect x="36" y="149" width="263" height="78" rx="7" fill="#eaf2ff" stroke="#7298c6" stroke-width="1.5"/>
+<text x="51" y="180" font-size="22" fill="#20354a" font-weight="600">头部 3 条</text>
+<text x="51" y="208" font-size="18" fill="#20354a" font-weight="400">第 1–3 条 · 初始上下文</text>
+<rect x="320" y="149" width="437" height="78" rx="7" fill="#fff3da" stroke="#c69a40" stroke-width="1.5"/>
+<text x="335" y="180" font-size="22" fill="#20354a" font-weight="600">中间 30 条</text>
+<text x="335" y="208" font-size="18" fill="#20354a" font-weight="400">第 4–33 条 · 较早的对话</text>
+<rect x="778" y="149" width="306" height="78" rx="7" fill="#e4f4ed" stroke="#6da98e" stroke-width="1.5"/>
+<text x="793" y="180" font-size="22" fill="#20354a" font-weight="600">尾部 47 条</text>
+<text x="793" y="208" font-size="18" fill="#20354a" font-weight="400">第 34–80 条 · 最近交互</text>
+<text x="36" y="316" font-size="20" fill="#334e68" font-weight="600">裁剪后 · 下一次请求看到的消息</text>
+<rect x="36" y="330" width="263" height="78" rx="7" fill="#eaf2ff" stroke="#7298c6" stroke-width="1.5"/>
+<text x="51" y="361" font-size="22" fill="#20354a" font-weight="600">头部 3 条</text>
+<text x="51" y="389" font-size="18" fill="#20354a" font-weight="400">第 1–3 条 · 初始上下文</text>
+<rect x="320" y="330" width="437" height="78" rx="7" fill="#fff3da" stroke="#c69a40" stroke-width="1.5"/>
+<text x="335" y="361" font-size="22" fill="#20354a" font-weight="600">［已省略 30 条消息］</text>
+<text x="335" y="389" font-size="18" fill="#20354a" font-weight="400">1 条占位说明，保留裁剪位置</text>
+<rect x="778" y="330" width="306" height="78" rx="7" fill="#e4f4ed" stroke="#6da98e" stroke-width="1.5"/>
+<text x="793" y="361" font-size="22" fill="#20354a" font-weight="600">尾部 47 条</text>
+<text x="793" y="389" font-size="18" fill="#20354a" font-weight="400">第 34–80 条 · 最近交互</text>
+<path d="M539 233 V279 m-7 -9 7 9 7 -9" stroke="#947323" stroke-width="2.5" fill="none"/>
+<text x="560" y="264" font-size="17" fill="#76580e" font-weight="400">30 条原消息 → 1 条说明</text>
+<text x="36" y="447" font-size="17" fill="#20354a" font-weight="400">本例保留 50 条原消息，加上 1 条说明，共 51 条。若切口遇到工具调用和结果，应按完整交互组调整边界。</text>
+</svg>
